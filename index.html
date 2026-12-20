@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عبقرينو — لعبة ألغاز فيزيائية</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-wrapper">
+    <canvas id="game-canvas"></canvas>
+
+    <!-- HUD Overlay -->
+    <div id="hud">
+      <div class="hud-right">
+        <div class="level-badge">
+          <span id="level-num">المرحلة 1 / 5</span>
+          <span class="sep">•</span>
+          <span id="level-title">الميزان والروافع</span>
+        </div>
+        <div id="level-hint" class="hint-pill"></div>
+      </div>
+
+      <div class="hud-left">
+        <button id="btn-levels" class="icon-btn" title="اختيار المرحلة (L)">
+          <span>المراحل</span>
+        </button>
+        <button id="btn-restart" class="icon-btn" title="إعادة المرحلة (R)">
+          <span>إعادة ↻</span>
+        </button>
+        <button id="btn-mute" class="icon-btn" title="كتم/تشغيل الصوت (M)">
+          <span id="mute-icon">🔊</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Bottom Controls Bar -->
+    <div id="controls-bar">
+      <span><kbd>A</kbd><kbd>D</kbd> أو <kbd>←</kbd><kbd>→</kbd> حركة</span>
+      <span><kbd>Space</kbd> أو <kbd>W</kbd> قفز</span>
+      <span><kbd>E</kbd> أو <kbd>Shift</kbd> إمساك/سحب الصناديق</span>
+      <span id="gravity-control-hint" class="hidden"><kbd>G</kbd> عكس الجاذبية</span>
+      <span><kbd>R</kbd> إعادة</span>
+    </div>
+
+    <!-- Start / Title Screen -->
+    <div id="start-screen" class="overlay">
+      <div class="modal-card title-card">
+        <div class="logo-character" aria-hidden="true">
+          <div class="mini-head">
+            <div class="mini-eye"></div>
+            <div class="mini-eye"></div>
+          </div>
+          <div class="mini-scarf"></div>
+        </div>
+        <h1>عبقرينو</h1>
+        <p class="subtitle">مغامرة ألغاز فيزيائية مستوحاة من Limbo بأسلوب كرتوني بسيط</p>
+        <div class="mechanics-preview">
+          <span>⚖️ الميزان</span>
+          <span>⛓️ البندول</span>
+          <span>💧 الطفو</span>
+          <span>🏗️ البكرة</span>
+          <span>🔄 الجاذبية</span>
+        </div>
+        <button id="btn-play" class="primary-btn">ابدأ اللعب</button>
+      </div>
+    </div>
+
+    <!-- Level Complete Overlay -->
+    <div id="win-screen" class="overlay hidden">
+      <div class="modal-card">
+        <div class="badge-icon">✨</div>
+        <h2 id="win-title">أحسنت يا علي!</h2>
+        <p id="win-desc">أكملت التحدي الفيزيائي بنجاح.</p>
+        <div class="modal-actions">
+          <button id="btn-next-level" class="primary-btn">المرحلة التالية ←</button>
+          <button id="btn-replay-level" class="secondary-btn">إعادة المرحلة</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Level Select Modal -->
+    <div id="level-select-screen" class="overlay hidden">
+      <div class="modal-card wide-card">
+        <h2>اختر المرحلة</h2>
+        <div id="level-grid" class="level-grid"></div>
+        <button id="btn-close-levels" class="secondary-btn">إغلاق</button>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script src="lib/matter.min.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

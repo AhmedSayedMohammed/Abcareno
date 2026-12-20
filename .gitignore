@@ -1,0 +1,51 @@
+# Godot 4+ specific ignores
+.godot/
+**/.godot/
+.nomedia
+
+# Godot-specific ignores
+.import/
+**/.import/
+export.cfg
+export_presets.cfg.bak
+
+# Imported translations (automatically generated from CSV files)
+*.translation
+
+# Mono / C# .NET builds
+.mono/
+**/.mono/
+data_*/
+mono_crash.*.json
+bin/
+obj/
+
+# Android builds & signing keys
+android_build/
+*.apk
+*.aab
+*.idsig
+*.keystore
+*.jks
+
+# Local secrets & environment
+.env
+**/.env
+
+# Temporary test scripts & logs
+godot_abqareno/_test_*.gd
+*.log
+
+# Python cache
+__pycache__/
+**/__pycache__/
+*.pyc
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.swp
+*.bak
+files/
