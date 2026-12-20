@@ -10,6 +10,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.0627451, 0.180392, 0.207843, 1)
 script = ExtResource("boot")
+version_check_url = "https://raw.githubusercontent.com/AhmedSayedMohammed/Abcareno/main/version.json"
 
 [node name="Center" type="CenterContainer" parent="."]
 anchors_preset = 15

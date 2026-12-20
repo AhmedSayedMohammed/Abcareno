@@ -170,20 +170,24 @@ func _build_hud() -> void:
 	title_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	hint_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	top_panel.anchor_right = 1.0
-	top_panel.offset_right = -364
+	top_panel.offset_right = -474
 	title_lbl.add_theme_font_size_override("font_size",24)
 	hint_lbl.add_theme_font_size_override("font_size",19)
 
-	# Top-right utility buttons (Mentor Hint, Restart & Mute)
+	# Top-right utility buttons (Tree Hub, Mentor Hint, Restart & Mute)
 	var util_box := HBoxContainer.new()
 	util_box.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	util_box.offset_left = -346
+	util_box.offset_left = -456
 	util_box.offset_top = 14
 	util_box.offset_right = -18
 	util_box.offset_bottom = 80
 	util_box.alignment = BoxContainer.ALIGNMENT_END
 	util_box.add_theme_constant_override("separation", 10)
 	root.add_child(util_box)
+
+	var btn_tree := _make_touch_button("🌳 الشجرة", Vector2(106, 46), Color(0.14, 0.36, 0.28, 0.86))
+	btn_tree.pressed.connect(func(): _load_level("res://scenes/tree_of_knowledge.tscn"))
+	util_box.add_child(btn_tree)
 
 	if mentor != null:
 		var btn_mentor := _make_touch_button("💡 الجد", Vector2(96, 46), Color(0.55, 0.36, 0.10, 0.86))
@@ -212,9 +216,9 @@ func _build_hud() -> void:
 	_win_panel = PanelContainer.new()
 	_win_panel.set_anchors_preset(Control.PRESET_CENTER_TOP)
 	_win_panel.offset_left = -215
-	_win_panel.offset_top = 32
+	_win_panel.offset_top = 24
 	_win_panel.offset_right = 215
-	_win_panel.offset_bottom = 178
+	_win_panel.offset_bottom = 224
 	_win_panel.process_mode = Node.PROCESS_MODE_ALWAYS
 	_win_panel.visible = false
 	var win_sb := StyleBoxFlat.new()
@@ -248,6 +252,14 @@ func _build_hud() -> void:
 	_next_button = next_btn
 	next_btn.pressed.connect(_continue_level)
 	win_vbox.add_child(next_btn)
+
+	var tree_win_btn := _make_touch_button("🌳 شجرة المعرفة", Vector2(220, 44), Color(0.14, 0.36, 0.28, 0.90))
+	tree_win_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	tree_win_btn.pressed.connect(func():
+		get_tree().paused = false
+		_load_level("res://scenes/tree_of_knowledge.tscn")
+	)
+	win_vbox.add_child(tree_win_btn)
 
 	# Manual Retry Overlay (shown instead of auto-restarting on failure/death)
 	_retry_panel = PanelContainer.new()
@@ -371,6 +383,8 @@ func _on_player_died() -> void:
 func _on_level_complete() -> void:
 	if _level_won or _loading or player.is_dead:
 		return
+	if scene_file_path != "":
+		SaveGame.mark_level_completed(scene_file_path)
 	if mentor != null:
 		mentor.dismiss()
 		mentor._set_hidden_immediate()

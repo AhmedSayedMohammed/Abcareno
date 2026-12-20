@@ -1,6 +1,7 @@
 extends ColorRect
 
 const FIRST_LEVEL := "res://scenes/level_1.tscn"
+const HUB_SCENE := "res://scenes/tree_of_knowledge.tscn"
 
 @export var version_check_url: String = ""
 
@@ -32,13 +33,9 @@ func _proceed_after_check() -> void:
 	if _update_panel != null:
 		_update_panel.queue_free()
 		_update_panel = null
-	if SaveGame.has_resumable_save():
-		_saved_data = SaveGame.load_progress()
-		_build_menu()
-	else:
-		SaveGame.pending_continue = false
-		_target_scene = FIRST_LEVEL
-		_launch.call_deferred(FIRST_LEVEL)
+	SaveGame.pending_continue = false
+	_target_scene = HUB_SCENE
+	_launch.call_deferred(HUB_SCENE)
 
 
 func _show_update_panel(info: Dictionary, forced: bool) -> void:
